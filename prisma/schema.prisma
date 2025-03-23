@@ -1,0 +1,42 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Parcela {
+
+  id            Int              @id @default(autoincrement())
+  nombre        String
+  ubicacion     String
+  responsable   String
+  tipo_cultivo  String
+  latitud       Decimal
+  longitud      Decimal
+  ultimo_riego  DateTime
+  lecturas      SensorLectura[]
+}
+
+model SensorLectura {
+  
+  id          Int      @id @default(autoincrement())
+  parcela     Parcela  @relation(fields: [parcelaId], references: [id])
+  parcelaId   Int
+  temperatura Float
+  humedad     Float
+  lluvia      Float
+  sol         Float
+  fecha       DateTime
+  hora        String
+}
+
+
