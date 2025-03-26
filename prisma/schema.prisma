@@ -40,3 +40,12 @@ model SensorLectura {
 }
 
 
+model DatosGenerales {
+  id          Int      @id @default(autoincrement())
+  temperatura Float
+  humedad     Float
+  lluvia      Float
+  sol         Float
+  fecha       DateTime @default(now())
+}
+
