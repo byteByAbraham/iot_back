@@ -9,40 +9,33 @@ export class SensorLecturasService {
 
   async cargarDatosDesdeAPI() {
     try {
-      // Realizamos la petición GET a la nueva API
       const response = await axios.get('https://moriahmkt.com/iotapp/test/');
       const apiData = response.data;
       const data = apiData.parcelas;
 
-      // Imprimimos la respuesta completa para ver la estructura
       console.log('Respuesta completa de la API:', response.data);
 
-      // Ahora obtenemos el último riego de cada parcela
       for (const parcela of data) {
         const ultimoRiego = parcela.ultimo_riego;
 
         console.log('Último riego para parcela', parcela.nombre, 'es:', ultimoRiego);
 
-        // Verificar que el último riego no sea nulo o undefined
         if (!ultimoRiego) {
           throw new Error(`Fecha de último riego inválida para la parcela ${parcela.nombre}`);
         }
 
-        // Crear la fecha correctamente usando moment a partir del campo ultimo_riego
         const fechaLectura = moment(ultimoRiego, 'YYYY-MM-DD HH:mm:ss').toDate();
 
         if (isNaN(fechaLectura.getTime())) {
           throw new Error(`Fecha inválida generada a partir de ultimo_riego para la parcela ${parcela.nombre}`);
         }
 
-        // Guardar los datos generales (cards) solo si han cambiado
         const existingData = await this.prisma.datosGenerales.findFirst({
           where: {
             fecha: fechaLectura,
           },
         });
 
-        // Si no existen datos o si los datos han cambiado, insertamos los nuevos datos generales
         if (
           !existingData ||
           existingData.temperatura !== apiData.sensores.temperatura ||
@@ -61,7 +54,6 @@ export class SensorLecturasService {
           });
         }
 
-        // Procesar las parcelas: Insertar o actualizar la parcela según corresponda
         await this.prisma.parcela.upsert({
           where: { id: parcela.id },
           update: {
@@ -85,7 +77,6 @@ export class SensorLecturasService {
           },
         });
 
-        // Comprobar si la lectura actual es diferente de la última registrada
         const ultima = await this.prisma.sensorLectura.findFirst({
           where: { parcelaId: parcela.id },
           orderBy: { fecha: 'desc' },
@@ -101,7 +92,6 @@ export class SensorLecturasService {
           hora: fechaLectura.toLocaleTimeString(),
         };
 
-        // Verificar si los datos de lectura cambiaron
         const datosCambiaron =
           !ultima ||
           ultima.temperatura !== nuevaLectura.temperatura ||
@@ -119,7 +109,6 @@ export class SensorLecturasService {
     }
   }
 
-  // Obtener las lecturas de los sensores
   async obtenerLecturas() {
     return this.prisma.sensorLectura.findMany({
       include: { parcela: true },

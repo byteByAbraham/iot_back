@@ -20,14 +20,12 @@ export class ParcelasService {
     const apiResponse = await axios.get('https://moriahmkt.com/iotapp/test/');
     const parcelasAPI = apiResponse.data.parcelas;
 
-    // Obtenemos los ids de las parcelas que están en la API
     const idsEnAPI = new Set(parcelasAPI.map((p: any) => p.id));
 
-    // Consultamos las parcelas que están en la base de datos y no están en la API
     const eliminadas = await this.prisma.parcela.findMany({
       where: {
         id: {
-          notIn: Array.from(idsEnAPI).map(id => Number(id)), // Aseguramos que los valores sean números
+          notIn: Array.from(idsEnAPI).map(id => Number(id)), 
         },
       },
     });
