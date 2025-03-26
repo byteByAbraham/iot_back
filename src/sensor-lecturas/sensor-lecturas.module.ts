@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common';
-import { sensorLecturasService } from './sensor-lecturas.service';
+import { SensorLecturasService } from './sensor-lecturas.service';
 import { SensorLecturasController } from './sensor-lecturas.controller';
 
 @Module({
-  providers: [sensorLecturasService],
+  providers: [SensorLecturasService],
   controllers: [SensorLecturasController]
 })
 export class SensorLecturasModule {}

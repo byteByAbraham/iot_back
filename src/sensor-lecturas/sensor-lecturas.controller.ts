@@ -1,10 +1,10 @@
 import { Controller, Get } from '@nestjs/common';
-import { sensorLecturasService } from './sensor-lecturas.service';
+import { SensorLecturasService } from './sensor-lecturas.service';
 
 @Controller('sensor-lecturas')
 export class SensorLecturasController {
 
-    constructor(private readonly sensorLecturasService: sensorLecturasService) {}
+    constructor(private readonly sensorLecturasService: SensorLecturasService) {}
 
     @Get('actualizar')
   async actualizar() {
