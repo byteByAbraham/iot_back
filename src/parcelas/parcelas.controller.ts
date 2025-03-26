@@ -10,8 +10,17 @@ export class ParcelasController {
     return this.parcelasService.obtenerTodas();
   }
 
+  @Get('eliminadas')
+  async obtenerParcelasEliminadas() {
+    return this.parcelasService.obtenerEliminadas();
+  }
+
   @Get(':id')
   async una(@Param('id') id: string) {
-    return this.parcelasService.obtenerUna(Number(id));
+    const numeroId = parseInt(id);
+    if (isNaN(numeroId)) {
+      throw new Error('ID inválido');
+    }
+    return this.parcelasService.obtenerUna(numeroId);
   }
 }
