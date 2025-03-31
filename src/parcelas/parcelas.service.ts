@@ -17,7 +17,7 @@ export class ParcelasService {
   }
 
   async obtenerEliminadas() {
-    const apiResponse = await axios.get('https://moriahmkt.com/iotapp/test/');
+    const apiResponse = await axios.get('http://moriahmkt.com/iotapp/updated/');
     const parcelasAPI = apiResponse.data.parcelas;
 
     const idsEnAPI = new Set(parcelasAPI.map((p: any) => p.id));

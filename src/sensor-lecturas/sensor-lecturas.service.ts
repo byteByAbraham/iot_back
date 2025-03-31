@@ -7,9 +7,10 @@ import * as moment from 'moment';
 export class SensorLecturasService {
   constructor(private prisma: PrismaService) {}
 
+  
   async cargarDatosDesdeAPI() {
     try {
-      const response = await axios.get('https://moriahmkt.com/iotapp/test/');
+      const response = await axios.get('http://moriahmkt.com/iotapp/updated/');
       const apiData = response.data;
       const data = apiData.parcelas;
 
